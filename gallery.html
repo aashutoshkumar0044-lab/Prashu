@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Only You ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* 🎥 VIDEO BACKGROUND */
+#bgVideo {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+}
+
+/* 🌙 DARK OVERLAY */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+    z-index: -1;
+}
+
+/* 💖 BODY */
+body {
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+}
+
+/* 💖 TITLE */
+.love {
+    font-size: 45px;
+    font-weight: 700;
+    margin-top: 20px;
+    color: #ff4da6;
+    text-shadow: 0 0 20px pink;
+}
+
+/* 📸 IMAGE */
+img {
+    width: 250px;
+    border-radius: 20px;
+    border: 4px solid white;
+    margin-top: 20px;
+}
+
+/* 💌 LETTER */
+.letter {
+    background: white;
+    color: black;
+    padding: 15px;
+    margin: 20px auto;
+    width: 70%;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+/* ✍️ TYPEWRITER */
+#typewriter {
+    margin-top: 20px;
+    font-size: 20px;
+    min-height: 60px;
+}
+
+/* ❤️ HEART */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: float 2s linear forwards;
+}
+
+@keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    100% { transform: translateY(-300px); opacity: 0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- 🎥 VIDEO (NO MUTED) -->
+<video id="bgVideo" loop>
+    <source src="baground.mp4" type="video/mp4">
+</video>
+
+<div class="love">I LOVE YOU PRANITHA ❤️</div>
+
+<img src="pranitha.png">
+
+<div class="letter" onclick="openLetter(this)">
+Click to open love letter 💖
+</div>
+
+<div id="typewriter"></div>
+
+<script>
+
+/* ❤️ HEART EFFECT */
+document.body.addEventListener("click", function(e){
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = e.pageX + "px";
+    h.style.top = e.pageY + "px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),2000);
+
+    // ▶️ PLAY VIDEO WITH SOUND ON FIRST CLICK
+    let video = document.getElementById("bgVideo");
+    video.play();
+}, { once: true });
+
+/* 💌 LETTER */
+function openLetter(el){
+    el.innerHTML = "💖 You are my world. I will always love you ❤️ # PRASHU";
+}
+
+/* ✍️ TYPEWRITER */
+let text = `You are my everything 💖
+I love you more than anything ❤️
+
+I want to stay with you forever 💞
+
+Prashu ❤️`;
+
+let i = 0;
+
+function typeWriter(){
+    if(i < text.length){
+        document.getElementById("typewriter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+typeWriter();
+
+</script>
+
+</body>
+</html>
